@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Binance Hack, Explained for a Non-Crypto Audience</title>
+<meta name="description" content="How the October 29, 2026 Binance hot-wallet hack worked and where the money went, in plain language, with every figure dated and sourced.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #1a2229;
+    --line: #2b343b;
+    --line-strong: #4a555e;
+    --text: #f2f4f5;
+    --soft: #c9d1d6;
+    --muted: #a7b0b7;
+    --accent: #ffb454;
+    --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; }
+  main { max-width: 760px; margin: 0 auto; padding: 64px 24px 96px; }
+  a { color: var(--accent); }
+  .kicker { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.1; font-weight: 600; margin: 12px 0 16px; text-wrap: balance; }
+  .standfirst { font-size: 1.15rem; color: var(--soft); max-width: 62ch; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 28px 0 0; }
+  .fact { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .fact .v { font-family: var(--mono); font-size: 1.15rem; color: var(--accent); }
+  .fact .l { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+  .card { margin-top: 28px; border: 1px solid var(--line); border-radius: 14px; padding: clamp(22px, 5vw, 40px); display: flex; flex-direction: column; gap: 20px; }
+  .card .n { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+  .card h2 { font-size: clamp(1.5rem, 4.6vw, 2.1rem); line-height: 1.12; font-weight: 600; }
+  .card p { font-size: 1.08rem; color: var(--soft); }
+  .card p.strong { color: var(--text); font-weight: 600; }
+  .card ul, .card ol { padding-left: 26px; display: flex; flex-direction: column; gap: 10px; font-size: 1.08rem; }
+  .card li.hot { color: var(--accent); }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.92rem; }
+  th { text-align: left; color: var(--muted); font-weight: 500; font-size: 0.8rem; padding: 10px 10px 10px 0; border-bottom: 2px solid var(--line-strong); white-space: nowrap; }
+  td { padding: 12px 10px 12px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td.dim { color: var(--muted); }
+  td.hot { color: var(--accent); }
+  pre { background: var(--panel); border-radius: 10px; padding: 18px 20px; font-family: var(--mono); font-size: 0.98rem; line-height: 1.5; white-space: pre-wrap; }
+  pre b { color: var(--accent); font-weight: 500; }
+  .punch { border-top: 2px solid var(--line-strong); padding-top: 20px; color: var(--accent) !important; font-weight: 600; font-size: 1.2rem !important; }
+  h3 { font-size: 1.2rem; font-weight: 600; margin: 36px 0 10px; }
+  .notes { padding-left: 22px; color: var(--soft); display: flex; flex-direction: column; gap: 10px; max-width: 66ch; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
+
+  /* Sections added around the five cards */
+  .sec { margin-top: 72px; }
+  .sec > .n { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+  .sec > h2 { font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.12; font-weight: 600; margin: 6px 0 4px; text-wrap: balance; }
+  .sec p, .howto p { color: var(--soft); font-size: 1.05rem; max-width: 66ch; margin-top: 14px; }
+  .sec p strong, .notes strong, .who dd strong { color: var(--text); font-weight: 600; }
+  .sec ul.notes, .sec ol.notes { margin-top: 14px; font-size: 1.05rem; }
+  .src { color: var(--muted); font-size: 0.86rem !important; }
+  .howto { margin-top: 28px; background: var(--panel); border-radius: 10px; padding: 4px 20px 18px; }
+  .howto p { font-size: 0.95rem; }
+  .toc { margin-top: 28px; padding-left: 22px; color: var(--muted); font-size: 0.98rem; display: flex; flex-direction: column; gap: 6px; }
+  .toc a { text-decoration: none; }
+  .toc a:hover, .toc a:focus-visible { text-decoration: underline; }
+  .who { margin-top: 18px; display: grid; gap: 12px; }
+  .who div { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .who dt { font-weight: 600; }
+  .who dd { color: var(--soft); margin-top: 4px; max-width: 66ch; }
+  .chain { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--mono); font-size: 0.86rem; }
+  .chain span { border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px 10px; }
+  .chain span.hot { border-color: var(--accent); color: var(--accent); }
+  .chain i { font-style: normal; color: var(--muted); }
+  figure.tbl { margin-top: 22px; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  figure.tbl figcaption { font-weight: 600; font-size: 1rem; }
+  figure.tbl .units { color: var(--muted); font-size: 0.86rem; margin: 2px 0 8px; }
+  figure.tbl .srcline { color: var(--muted); font-size: 0.84rem; margin-top: 12px; max-width: 70ch; }
+  figure.tbl table { min-width: 460px; }
+  figure.tbl td, figure.tbl th { white-space: normal; vertical-align: top; }
+  figure.tbl td:first-child { white-space: nowrap; }
+  figure.tbl td.w { white-space: normal; }
+  .tag { display: inline-block; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; color: var(--bg); background: var(--accent); border-radius: 4px; padding: 1px 7px; margin-right: 6px; vertical-align: 2px; }
+  @media (max-width: 600px) {
+    figure.tbl table { min-width: 0; }
+    figure.tbl thead { display: none; }
+    figure.tbl table, figure.tbl tbody, figure.tbl tr, figure.tbl td { display: block; }
+    figure.tbl tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    figure.tbl tr:last-child { border-bottom: 0; }
+    figure.tbl td, figure.tbl td:first-child { border: 0; padding: 2px 0; white-space: normal; }
+    figure.tbl td::before { content: attr(data-label); display: block; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; margin-top: 6px; }
+    figure.tbl td:first-child { color: var(--accent); }
+  }
+  .sources h3 { margin-top: 28px; font-size: 1.02rem; }
+  .sources .notes { font-size: 0.98rem; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Explainer · Hack of October 29, 2026 · Sources re-checked December 2, 2026</div>
+  <h1>The Binance hack, explained for a non-crypto audience</h1>
+  <p class="standfirst">On October 29, 2026, an attacker moved about $6.3 billion of cryptocurrency out of wallets belonging to Binance, the world's largest crypto exchange, most of it in about twenty minutes. No blockchain was broken. By Binance's own account, the attacker got inside the company's systems and used its transaction-signing service to approve the transfers, including one approval that let the attacker's program act as a Binance wallet.</p>
+
+  <div class="facts">
+    <div class="fact"><div class="v">$6.34 billion</div><div class="l">Assets affected, by Binance's own count on November 3, 2026. TRM Labs counted $6.36 billion and Elliptic $6.43 billion.</div></div>
+    <div class="fact"><div class="v">About 20 minutes</div><div class="l">The time in which most of it left, starting at 20:05 UTC, per TRM Labs</div></div>
+    <div class="fact"><div class="v">$2.85 billion</div><div class="l">Frozen or intercepted as of November 3, 2026, per Binance</div></div>
+    <div class="fact"><div class="v">EIP-7702</div><div class="l">The Ethereum feature that lets a wallet borrow a program's code</div></div>
+  </div>
+
+  <div class="howto">
+    <p><strong>How to read the numbers.</strong> Every real figure carries its date and a named source, listed at the end. Numbers marked <span class="tag">Illustrative</span> are made up to show an idea. All times are UTC. Nothing here is investment advice.</p>
+  </div>
+
+  <ol class="toc">
+    <li><a href="#who">Who's who</a></li>
+    <li><a href="#call">What a &ldquo;call&rdquo; is</a></li>
+    <li><a href="#cards">The five cards</a></li>
+    <li><a href="#simplify">What the cards simplify</a></li>
+    <li><a href="#undo">Why Binance could not just undo it</a></li>
+    <li><a href="#money">Where the money went</a></li>
+    <li><a href="#users">What it changed for ordinary users</a></li>
+  </ol>
+
+  <section class="sec" id="who">
+    <div class="n">Part 1</div>
+    <h2>Who's who</h2>
+    <p>A blockchain is a shared public record of who owns what (often called a ledger), copied across thousands of computers that all follow the same rules. Ethereum is one such record, and its built-in currency is called ETH. Every wallet and every program on it has an address, which works like an account number. Five things matter to this story.</p>
+    <dl class="who">
+      <div><dt>The hot wallet</dt><dd>An exchange keeps some customer money in wallets that are online all the time, so withdrawals can be paid out automatically. These are called hot wallets. The one at the centre of this story is publicly labelled <strong>Binance 14</strong>, one of Binance's best-known wallets on Ethereum.</dd></div>
+      <div><dt>The signing system</dt><dd>Money leaves a wallet only when the instruction carries a digital signature: a stamp that only the wallet's secret key can produce and that anyone can check. An exchange paying thousands of withdrawals cannot sign by hand, so an internal service signs for it. <strong>By Binance's account, this service is what the attacker gained access to.</strong></dd></div>
+      <div><dt>A smart contract</dt><dd>A program stored on the blockchain. Anyone can ask it to run, and it does exactly what its code says. Digital dollars such as USDT and USDC (known as stablecoins, because each is meant to stay worth one dollar) are smart contracts: programs that keep a list of who owns how many. Units of these are called tokens.</dd></div>
+      <div><dt>The sweeper</dt><dd>A smart contract the attacker wrote and published in advance. Its job was to send everything a wallet holds to an address the attacker chose, called the collector in this piece. It took orders from one address only.</dd></div>
+      <div><dt>The attacker's caller address</dt><dd>An ordinary wallet the attacker controlled, used to send instructions and pay the network's fees. TRM Labs reports that it was funded through Tornado Cash, a service that hides where crypto came from, starting on October 28.</dd></div>
+    </dl>
+    <div class="chain" aria-label="The caller address calls Binance 14, which runs the sweeper's code, which pays the collector">
+      <span>Caller address</span><i>calls</i><span>Binance 14</span><i>which runs</i><span class="hot">the sweeper's code</span><i>which pays</i><span>the collector</span>
+    </div>
+    <p><strong>Who the attacker is.</strong> This piece says &ldquo;the attacker&rdquo; throughout. TRM Labs attributes the theft to TraderTraitor, a North Korean state hacking group, and says it does so with high confidence. On October 31, 2026, the FBI stated that North Korea was responsible and used the same name. Binance's own report cites the FBI. This piece adds nothing to those attributions. The addresses described here as the attacker's were identified by TRM Labs and Protos from the public record. Protos notes that they are inferred from the transfers, not confirmed.</p>
+  </section>
+
+  <section class="sec" id="call">
+    <div class="n">Part 2</div>
+    <h2>What a &ldquo;call&rdquo; is</h2>
+    <p>A call is a request for a smart contract to do one of the things it was built to do. Think of a vending machine.</p>
+    <ul class="notes">
+      <li><strong>The machine</strong> is the smart contract. It sits there until someone uses it.</li>
+      <li><strong>The buttons</strong> are the things it can do, such as &ldquo;buy&rdquo; or &ldquo;refund&rdquo;.</li>
+      <li><strong>Pressing B4</strong> is the call.</li>
+      <li><strong>The machine's wiring</strong>, not the customer, decides what comes out.</li>
+    </ul>
+    <p>A real example: sending someone 100 USDT is a call to the USDT program, with the request &ldquo;move 100 of my tokens to this address&rdquo;.</p>
+    <ol class="notes">
+      <li>Your wallet app writes out the request.</li>
+      <li>You sign it with your key, which proves the request is yours.</li>
+      <li>The signed request is sent to the network.</li>
+      <li>Every computer on the network runs the program and checks its rules, such as whether you own 100 USDT.</li>
+      <li>If the rules pass, the shared record updates. If a rule fails, nothing changes. Either way you pay a small network fee.</li>
+    </ol>
+    <p>Calling an ordinary wallet does nothing special, because a wallet has no program to run. The attack consisted of changing what a call to Binance 14 would do. In vending machine terms: the attacker rewired the machine so that one button emptied it, then pressed that button. The five cards show how.</p>
+  </section>
+
+  <section class="sec" id="cards">
+    <div class="n">Part 3</div>
+    <h2>The five cards</h2>
+    <p>A wallet isn't a device or an app holding coins. It is a row in Ethereum's shared database, and the attack changed one field in that row.</p>
+    <p class="src"><span class="tag">Illustrative</span>The numbers in the tables inside the cards are made up to show the idea, with balances in ETH. Real figures follow in parts 4 to 7.</p>
+  </section>
+
+  <section class="card" id="card-1">
+    <div class="n">1 / 5</div>
+    <h2>Ethereum is a giant spreadsheet</h2>
+    <p>Every node keeps a copy, and every address has a row (simplified):</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Address</th><th>ETH balance</th><th>Tx count (nonce)</th><th>Code</th></tr></thead>
+        <tbody>
+          <tr><td>Your wallet</td><td>5</td><td>12</td><td class="dim">empty</td></tr>
+          <tr><td>USDC contract</td><td>0</td><td>1</td><td>USDC's program</td></tr>
+          <tr><td>Binance 14 (before)</td><td>100</td><td>8,000</td><td class="dim">empty</td></tr>
+          <tr><td>Sweeper contract</td><td>0</td><td>1</td><td class="hot">attacker's program</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>A wallet is a row with empty code.</li>
+      <li>A smart contract is a row with a program in its code field.</li>
+      <li>The private key is what proves you're allowed to act for a wallet's row.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="card-2">
+    <div class="n">2 / 5</div>
+    <h2>What &ldquo;running code&rdquo; means</h2>
+    <p>When a transaction is sent to an address, every node does the same thing:</p>
+    <ol>
+      <li>Find that address's row.</li>
+      <li>Check the code field.</li>
+      <li>If it's empty, just move any ETH sent.</li>
+      <li class="hot">If it has code, run it and update the spreadsheet with the result.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="card-3">
+    <div class="n">3 / 5</div>
+    <h2>How code got &ldquo;on&rdquo; the wallet</h2>
+    <p>The signed authorization said, &ldquo;Binance 14 approves using the sweeper's code.&rdquo; Ethereum verified the signature and changed one cell:</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Address</th><th>ETH balance</th><th>Code</th></tr></thead>
+        <tbody>
+          <tr><td>Binance 14 (before)</td><td>100</td><td class="dim">empty</td></tr>
+          <tr><td>Binance 14 (after)</td><td>100</td><td class="hot">pointer to the sweeper</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="strong">Without a valid signature from the Binance 14 key, Ethereum would have rejected the change.</p>
+  </section>
+
+  <section class="card" id="card-4">
+    <div class="n">4 / 5</div>
+    <h2>How code controlled the wallet</h2>
+    <p>The sweeper's logic looks roughly like this (simplified, not its actual code):</p>
+<pre>function sweep() {
+  send all ETH to collector
+  tell USDT: transfer <b>my</b> full balance to collector
+}</pre>
+    <p class="strong">The key detail is who &ldquo;my&rdquo; refers to:</p>
+    <ul>
+      <li>Ethereum loads the sweeper's instructions but runs them as Binance 14.</li>
+      <li>So &ldquo;send all ETH&rdquo; means Binance 14's ETH.</li>
+      <li>When the USDT contract asks who is requesting the transfer, the answer is Binance 14.</li>
+      <li>USDT's rules only ask if the requester owns the tokens, and it does, so the transfer goes through.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="card-5">
+    <div class="n">5 / 5</div>
+    <h2>The whole attack</h2>
+    <ol>
+      <li>The attacker writes the sweeper and stores it in its own row.</li>
+      <li>Binance's key signs the approval, and Binance 14's code cell now points to the sweeper.</li>
+      <li>The attacker sends a transaction to Binance 14.</li>
+      <li>Nodes see the pointer, load the sweeper's instructions, and run them as Binance 14.</li>
+      <li>The spreadsheet updates: Binance 14 goes down, and the collector goes up.</li>
+    </ol>
+    <p class="punch">The code had no special hacking power. It worked because Ethereum accepted it as the wallet's own instructions.</p>
+  </section>
+
+
+  <section class="sec" id="simplify">
+    <div class="n">Part 4</div>
+    <h2>What the cards simplify</h2>
+    <p>The cards tell the story of one wallet on one blockchain, and they round off some details. Five are worth putting back.</p>
+
+    <h3>Fifty approvals, one used</h3>
+    <p>Every wallet keeps a running count of the transactions it has sent. An approval of the kind in card 3 names one count, and it works only if the wallet is at exactly that count when the approval arrives.</p>
+    <p>Binance 14 pays out withdrawals constantly, so its count never sits still. The attacker therefore obtained 50 approvals, each signed for a different count in a row, and sent all 50 together at 20:20:59 UTC. Ethereum ignores the ones that do not match. By TRM's and Protos's reading of the public record, exactly one matched, and one was all that was needed.</p>
+    <p class="src">Sources: TRM Labs; Protos; the EIP-7702 specification. Binance's report describes &ldquo;50 signing transactions&rdquo;, where TRM Labs and Protos describe one transaction carrying 50 signed approvals. The mechanism is the same on either description.</p>
+
+    <h3>The other blockchains needed no trick</h3>
+    <p>The pointer trick was used on one wallet on one blockchain. TRM Labs reports that Binance wallets on nine other blockchains, including Bitcoin, were emptied by ordinary signed transfers: the same kind of instruction a normal withdrawal uses. Elliptic counts one more blockchain, eleven in all.</p>
+    <p>Even on Ethereum, a second wallet labelled Binance 16 sent about 28,006 ETH by ordinary transfer at 20:24:47 UTC, with no pointer involved. Protos concludes that the pointer was mainly a convenience, because the attacker could already get signatures for Binance 14.</p>
+
+    <h3>One wallet opened another</h3>
+    <p>Not everything the sweeper took was sitting in Binance 14. The wallet also had authority over a separate Binance account, and the attacker used that authority to pull 823 million USDC out of it (TRM Labs; Protos).</p>
+
+    <h3>Why investigators blame the signing system, not Ethereum</h3>
+    <p>Ethereum behaved exactly as designed. The approval carried a valid signature for Binance 14, so the network accepted it.</p>
+    <p>Where the cards say &ldquo;Binance's key signs the approval&rdquo;, the fuller version is this: Binance's signing service produced a valid signature because the attacker was able to send it requests. Binance says this wallet has no single key that could be taken: the key is split into pieces held by several machines that sign together (a method called multi-party computation, or MPC). In a statement reported by BleepingComputer on October 30, Binance also said it had not yet found evidence that a wallet key had leaked.</p>
+    <p>TRM Labs made the same assessment from outside, the day after the hack. Wallets on different blockchains, with different kinds of key, all produced valid signatures for the attacker within about half an hour. In TRM's view, the most likely explanation was that the attacker could make Binance's signing system sign transactions of the attacker's choosing.</p>
+    <p>Binance confirmed this on November 3, 2026. Its initial report says the attacker had unauthorized access to an internal wallet signing service, reached at the end of a campaign lasting months that included a fake job interview used to plant malicious software on an engineer's work computer. Binance calls the report initial and says an independent review is under way.</p>
+
+    <h3>USDT has one more rule</h3>
+    <p>Card 4 says USDT's rules &ldquo;only ask if the requester owns the tokens&rdquo;. There is one more rule: a blocklist. Tether, the company that issues USDT, can add an address to a list inside the USDT program, after which the program refuses to move that address's tokens. Circle, the company that issues USDC, can do the same. This is how stolen digital dollars get frozen, and it shaped everything the attacker did next (part 6).</p>
+  </section>
+
+  <section class="sec" id="undo">
+    <div class="n">Part 5</div>
+    <h2>Why Binance could not just undo it</h2>
+    <p>If Binance still controlled its own wallet, why not remove the pointer at once?</p>
+
+    <h3>Binance could still sign</h3>
+    <p>It could, and that was never the problem. The approval did not hand the wallet over. It added a pointer, and the wallet's owner can remove a pointer by signing a new approval that points at nothing. Binance did exactly that at 00:10:35 UTC on October 30.</p>
+
+    <h3>The first sweep came three and a half minutes later</h3>
+    <p>The pointer went live at 20:20:59 UTC. Three minutes and 24 seconds later, one call swept 167,464 ETH and 63 kinds of token, including 1.615 billion USDT. Removing a pointer only protects what arrives afterwards. It brings nothing back.</p>
+
+    <h3>Stopping withdrawals did not stop the sweeper</h3>
+    <p>Binance suspended withdrawals during the evening. By its own account, that alone could not stop the sweeper, which was not part of its withdrawal system: the approval was recorded on the blockchain and worked independently. TRM Labs reports that as new funds reached Binance 14, the attacker swept them six more times.</p>
+
+    <figure class="tbl">
+      <figcaption>Timeline on Ethereum, October 29 to 30, 2026</figcaption>
+      <div class="units">Times in UTC. Amounts in units of each asset.</div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Time</th><th>Event</th><th>Source</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Time">20:05</td><td data-label="Event">First outflows anywhere: Binance wallets on another blockchain, the XRP Ledger, begin sending funds</td><td data-label="Source">TRM Labs; Binance</td></tr>
+            <tr><td data-label="Time">20:20:59</td><td data-label="Event">Binance 14's code cell is pointed at the sweeper</td><td data-label="Source">Public ledger</td></tr>
+            <tr><td data-label="Time">20:24:23</td><td data-label="Event">First sweep: 167,464 ETH and 63 tokens, including 1.615 billion USDT</td><td data-label="Source">TRM Labs; public ledger</td></tr>
+            <tr><td data-label="Time">20:24:47</td><td data-label="Event">Binance 16 sends about 28,006 ETH by ordinary transfer</td><td data-label="Source">Public ledger</td></tr>
+            <tr><td data-label="Time">20:41 to 23:56</td><td data-label="Event">Six more sweeps of funds that arrived afterwards (20:41, 20:59, 21:04, 21:44, 22:39, 23:56)</td><td data-label="Source">TRM Labs</td></tr>
+            <tr><td data-label="Time">21:01</td><td data-label="Event">Tether freezes 971.1 million USDT held by the collector</td><td data-label="Source">TRM Labs</td></tr>
+            <tr><td data-label="Time">21:04</td><td data-label="Event">Circle freezes 823 million USDC held by the collector</td><td data-label="Source">TRM Labs</td></tr>
+            <tr><td data-label="Time">00:10:35</td><td data-label="Event">October 30: Binance signs a new approval that clears the pointer</td><td data-label="Source">Public ledger; Binance</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="srcline">Sources: TRM Labs (October 30, 2026); Binance initial report (November 3, 2026). The 20:20:59, 20:24:23, 20:24:47 and 00:10:35 entries were read from the transactions on the public ledger, linked under Sources.</div>
+    </figure>
+
+    <h3>Why clearing it took almost four hours</h3>
+    <p>Binance's explanation, from its November 3 report: because the wallet's key is split across several machines, there was no single key that could sign the removal straight away, and its team had to work out and carry out a special procedure to produce that signature. It adds that shutting down its hot wallet services did not cancel approvals already recorded on the blockchain.</p>
+    <p>That is Binance's own account. No outside source cited here has verified the details.</p>
+  </section>
+
+  <section class="sec" id="money">
+    <div class="n">Part 6</div>
+    <h2>Where the money went</h2>
+    <p>Taking the money was one problem for the attacker. Keeping it was another, because a large share of it could be switched off from a distance.</p>
+
+    <h3>Money that can be frozen, and money that cannot</h3>
+    <p>Digital dollars are issued by companies, and their programs carry the blocklist described in part 4. ETH and bitcoin have no issuer and no blocklist.</p>
+    <p>The issuers moved fast. Tether froze 971.1 million USDT at 21:01 UTC, 37 minutes after the first sweep, and Circle froze 823 million USDC three minutes later (TRM Labs). Later sweeps landed in the same frozen wallet, taking it to about 1.18 billion USDT. Binance put the total frozen or intercepted at about $2.85 billion as of November 3. On November 23, the US Department of Justice filed a court action to recover more than $1.1 billion of USDC that was already held under a court order.</p>
+    <p>So the attacker had minutes, not days, to turn freezable dollars into ETH. TRM Labs describes two routes.</p>
+
+    <h3>Route one: sell fast, at a bad price</h3>
+    <p>Some trading apps work as open auctions. A seller posts an order, and trading firms compete to take the other side. UniswapX, one app TRM Labs names, works like this according to its own documentation:</p>
+    <ol class="notes">
+      <li>The seller signs an order: &ldquo;I will give this much USDT for at least this much ETH.&rdquo;</li>
+      <li>Trading firms run software that watches for orders and takes one as soon as the price suits them. Anyone may take part.</li>
+      <li>A smart contract completes the trade.</li>
+    </ol>
+    <p>There is no account to open. An order comes from a wallet address, and that is all.</p>
+    <p>TRM Labs reports that about 325 million USDT was sold through UniswapX and similar apps for about 122,300 ETH. That works out to about $2,657 per ETH at a time when, by TRM's account, ETH was trading at about $2,300 to $2,350. The attacker overpaid by more than 10%. Elliptic, counting more trading venues, reports 434 million USDT swapped for 160,451 ETH at a loss of 12% to 26%, and reads this as the attacker putting speed ahead of value.</p>
+    <p>None of the reports cited here names the firms that took the other side of these trades, and this piece does not either.</p>
+
+    <h3>Route two: the pawn shop</h3>
+    <p>Aave is a lending program: a set of smart contracts, not a company that approves loans. It works like a pawn shop with shared cash drawers.</p>
+    <ul class="notes">
+      <li><strong>Lenders</strong> put money into a drawer and earn interest.</li>
+      <li><strong>Borrowers</strong> take money out of a drawer by leaving something more valuable behind as security.</li>
+      <li><strong>No questions are asked.</strong> There is no credit check and no name on the ticket. The security is the whole basis of the loan.</li>
+      <li><strong>If the loan grows too large compared with the security</strong>, anyone may repay part of the loan and take some of the security at a discount. This is called liquidation, and it is how lenders get repaid when a borrower never comes back.</li>
+    </ul>
+    <p>Between 20:58 and 21:01 UTC on October 29, a wallet linked to the attacker left 60 million USDT with Aave as security and borrowed about 19,762 ETH against it, worth about $44.6 million at the time. By 21:03 the ETH had been moved on.</p>
+    <p>The borrowed ETH cannot be frozen, and the attacker never has to come back for the USDT. Tether did add the wallet to its blocklist, but by then the USDT was sitting in Aave's drawer, not in the wallet. In effect the attacker swapped $60 million of freezable dollars for about $44.6 million of unfreezable ETH: a cost of about $15 million, roughly a quarter, paid for speed.</p>
+    <p class="src">Sources: LlamaRisk, a risk adviser to Aave, for the amounts and the dollar value; the public ledger for the times (deposits at 20:57:59 and 21:00:11, ETH moved on at 21:02:35) and for the blocklist, checked December 2, 2026.</p>
+
+    <h3>What the lenders were exposed to</h3>
+    <p>The loan is a fixed amount of ETH, so its size in dollars rises and falls with the price of ETH, while the security stays at about $60 million. Aave's rule for USDT is that liquidation is allowed once the loan is worth more than 78% of the security.</p>
+
+    <figure class="tbl">
+      <figcaption>Worked example: the loan as first opened</figcaption>
+      <div class="units">60 million USDT left as security, 19,762 ETH borrowed. Prices in US dollars per ETH.</div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>ETH price</th><th>Loan in dollars</th><th>What it means</th></tr></thead>
+          <tbody>
+            <tr><td data-label="ETH price">About $2,257</td><td data-label="Loan in dollars">$44.6 million</td><td data-label="What it means">The price when the loan was taken. The loan is about 74% of the security.</td></tr>
+            <tr><td data-label="ETH price">$2,368</td><td data-label="Loan in dollars">$46.8 million</td><td data-label="What it means">The loan reaches 78% of the security. Liquidation is allowed.</td></tr>
+            <tr><td data-label="ETH price">$3,036</td><td data-label="Loan in dollars">$60.0 million</td><td data-label="What it means">The loan equals the security. Past this point the lenders could not be fully repaid.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="srcline">Sources: amounts and opening value from LlamaRisk (October 30, 2026); the 78% rule and the 4.5% discount from Aave's app. The arithmetic is this piece's own, valuing USDT at $1.00 and ignoring interest. A liquidator's discount of 4.5% means a shortfall could in fact begin a little earlier, at about $2,905.</div>
+    </figure>
+
+    <p>So the lenders were safe as long as someone stepped in to liquidate between $2,368 and roughly $2,900. Only a jump of nearly 29% from the starting price, with nobody acting on the way up, would have left them short.</p>
+
+    <h3>What actually happened</h3>
+    <p>The safety mechanism worked. On November 4, 2026, at 14:49 UTC, the price of ETH crossed the line. A liquidator repaid 9,884 ETH, half the loan, and received 24.38 million USDT of the security in return. The numbers imply an ETH price of about $2,370, against the $2,368 worked out above.</p>
+
+    <figure class="tbl">
+      <figcaption>The attacker's Aave loan at three dates</figcaption>
+      <div class="units">Security in USDT. Loan in ETH.</div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Date</th><th>Security held</th><th>ETH owed</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Date">Oct 29, 2026</td><td data-label="Security held">60.00 million</td><td data-label="ETH owed">About 19,762</td><td data-label="Note">Loan opened</td></tr>
+            <tr><td data-label="Date">Nov 4, 2026</td><td data-label="Security held">Down by 24.48 million</td><td data-label="ETH owed">Down by 9,884</td><td data-label="Note">Liquidation: 24.38 million USDT to the liquidator, 0.11 million to Aave as a fee</td></tr>
+            <tr><td data-label="Date">Dec 2, 2026</td><td data-label="Security held">35.66 million</td><td data-label="ETH owed">About 9,899</td><td data-label="Note">The remaining loan is worth about $16.4 million at Aave's ETH price of $1,659</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="srcline">Sources: Aave's programs, read directly from Ethereum on December 2, 2026 at 03:28 UTC; the liquidation transaction of November 4, 2026 at 14:49:23 UTC; LlamaRisk for the opening amounts. Global Ledger reports the same liquidation. Figures are rounded, and the December 2 row includes interest added since October 29, so it does not equal the first row minus the second.</div>
+    </figure>
+
+    <p>Where that leaves everyone, as of December 2, 2026:</p>
+    <ul class="notes">
+      <li><strong>The lenders</strong> have had half the borrowed ETH repaid. The other half is backed by security worth more than twice the remaining loan. No shortfall has arisen on this loan.</li>
+      <li><strong>The attacker</strong> walked away with the 19,762 ETH on the night. This piece did not trace where it went afterwards.</li>
+      <li><strong>The remaining 35.66 million USDT</strong> is still in Aave, tied to a wallet on Tether's blocklist. Whether the attacker can ever get it back is not something this piece could establish.</li>
+    </ul>
+
+    <h3>The bitcoin: a peel chain</h3>
+    <p>The bitcoin took a different path. At 20:20 UTC a Binance wallet sent 18,270 bitcoin to an attacker address, which immediately began splitting it into round amounts (TRM Labs). Elliptic counted 19 resulting addresses, most holding 1,000 bitcoin each.</p>
+    <p>This is called a peel chain. Picture a large pile of cash. Peel off a round bundle into a new wallet, pass the rest of the pile to another new wallet, and repeat.</p>
+    <p>It hides nothing, because every step is public. What it does is turn one conspicuous sum into many smaller ones, each of which can later go somewhere different and has to be followed separately. As of November 1, Elliptic reported that none of the bitcoin had yet been sent on to an exchange or any other service.</p>
+
+    <h3>Is the money gone?</h3>
+    <p>Not frozen is not the same as spent. ETH and bitcoin cannot be switched off by an issuer, but every movement is recorded in public, and exchanges can refuse deposits from flagged addresses. Reported positions, by date:</p>
+    <ul class="notes">
+      <li><strong>October 30 (TRM Labs):</strong> the attacker holds more than 420,000 ETH and 18,270 bitcoin, about $2.4 billion that no issuer can freeze.</li>
+      <li><strong>October 31 (FBI):</strong> the attacker is converting the stolen assets mainly into ETH. The FBI published 628 addresses and asked exchanges and other services to block them.</li>
+      <li><strong>November 1 (Elliptic):</strong> about $3.25 billion that no issuer can freeze, spread across more than 800 addresses.</li>
+      <li><strong>November 23 (US Department of Justice):</strong> a court action to recover more than $1.1 billion of USDC already held under a court order. The department says the United States has helped freeze, seize or return more than $2.9 billion in total.</li>
+    </ul>
+    <p>This piece did not trace the funds beyond these reports.</p>
+  </section>
+
+  <section class="sec" id="users">
+    <div class="n">Part 7</div>
+    <h2>What it changed for ordinary users</h2>
+
+    <h3>Binance customers</h3>
+    <p>Binance says the loss falls on the company, not on its customers. Its November 3 report states that 98% of the affected assets had been replaced by October 31, with the rest being bought. Withdrawals were suspended on the night of the hack and began reopening on November 1 (Elliptic).</p>
+
+    <h3>Aave users</h3>
+    <p>Aave was not hacked, but its users felt the hack the same evening. Starting at 21:42 UTC on October 29, Aave's emergency keyholders froze 292 of its lending drawers. While frozen, users could repay loans, withdraw and be liquidated, but could not make new deposits or take new loans.</p>
+    <p>LlamaRisk published a plan to reopen the drawers in stages on October 30, and news reports say they were unfrozen that day. Two changes came with the reopening:</p>
+    <ul class="notes">
+      <li><strong>No new borrowing against USDT, USDC and seven other assets.</strong> They can still be deposited to earn interest, but they no longer count as security for a loan. This closes the route the attacker used. For USDT it was still in force on December 2, 2026.</li>
+      <li><strong>Lower borrowing limits.</strong> The ceilings on the largest drawers were cut to about 2% above what had been borrowed just before the hack.</li>
+    </ul>
+    <p>On Aave's main market, the liquidation rules for loans that already existed were left alone, so nobody was pushed closer to liquidation by the new settings.</p>
+    <p class="src">Sources: LlamaRisk on Aave's governance forum, October 30, 2026; Crypto News Flash, October 31, 2026, for the reopening. The still-in-force check is from Aave's app on December 2, 2026.</p>
+
+    <figure class="tbl">
+      <figcaption>Aave's main market on Ethereum, two snapshots</figcaption>
+      <div class="units">Interest rates are yearly and change continuously. Dollar amounts in US dollars.</div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Measure</th><th>Nov 3, 2026</th><th>Dec 2, 2026</th></tr></thead>
+          <tbody>
+            <tr><td class="w" data-label="Measure">Can new USDT deposits back a loan?</td><td data-label="Nov 3, 2026">No</td><td data-label="Dec 2, 2026">No</td></tr>
+            <tr><td class="w" data-label="Measure">Share of the USDT drawer lent out</td><td data-label="Nov 3, 2026">97.62%</td><td data-label="Dec 2, 2026">84.16%</td></tr>
+            <tr><td class="w" data-label="Measure">USDT available to withdraw</td><td data-label="Nov 3, 2026">$59.39 million</td><td data-label="Dec 2, 2026">$439.04 million</td></tr>
+            <tr><td class="w" data-label="Measure">Rate paid by USDT borrowers</td><td data-label="Nov 3, 2026">11.12%</td><td data-label="Dec 2, 2026">4.29%</td></tr>
+            <tr><td class="w" data-label="Measure">Rate earned by USDT lenders</td><td data-label="Nov 3, 2026">9.70%</td><td data-label="Dec 2, 2026">3.23%</td></tr>
+            <tr><td class="w" data-label="Measure">Rate paid by ETH borrowers</td><td data-label="Nov 3, 2026">2.06%</td><td data-label="Dec 2, 2026">1.88%</td></tr>
+            <tr><td class="w" data-label="Measure">ETH price used by Aave</td><td data-label="Nov 3, 2026">$2,278.83</td><td data-label="Dec 2, 2026">$1,659.39</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="srcline">Source: Aave's app (the USDT and ETH pages of its main Ethereum market, known as V3 Core), read on November 3, 2026 and on December 2, 2026 at about 03:35 UTC. These are snapshots, not current figures.</div>
+    </figure>
+
+    <h3>What that meant in practice</h3>
+    <p><strong>For people who had already borrowed USDT.</strong> Aave's rates move with demand and apply to existing loans as well as new ones. With nearly the whole USDT drawer lent out on November 3, borrowers were paying 11.12% a year, about double the 5.85% average shown on Aave's chart for the week before. Nobody was locked in: a loan on Aave can be repaid at any time. A month later the rate was 4.29%.</p>
+    <p><strong>For people who had lent USDT.</strong> The same squeeze paid them more: 9.70% on November 3, against 4.95% the week before. The price was access. Only $59.39 million of a $2.50 billion drawer could be withdrawn at that moment, so a large withdrawal would have had to wait for borrowers to repay. A month later, $439 million was available and the rate was 3.23%.</p>
+    <p><strong>For people who had borrowed against USDT.</strong> Their existing loans carried on under the old rules and could still be liquidated in the ordinary way, as the attacker's was.</p>
+  </section>
+
+  <section class="sec sources" id="sources">
+    <div class="n">Reference</div>
+    <h2>Sources</h2>
+    <h3>Primary reports</h3>
+    <ul class="notes">
+      <li><a href="https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history">North Korea steals USD 6.36 billion from Binance in the largest hack in history</a>, TRM Labs, October 30, 2026</li>
+      <li><a href="https://protos.com/how-the-binance-hack-happened-on-chain-on-ethereum/">How the Binance hack happened on-chain on Ethereum</a>, Protos, October 30, 2026</li>
+      <li><a href="https://x.com/binance/status/2117626126214504729">29 October Binance Security Incident: Initial Findings and Response Update</a>, Binance, November 3, 2026</li>
+      <li><a href="https://www.fbi.gov/investigate/cyber/alerts/2026/north-korea-responsible-for-6-billion-binance-attack">North Korea Responsible for $6 Billion+ Binance Attack</a>, FBI, October 31, 2026</li>
+      <li><a href="https://www.justice.gov/opa/pr/united-states-files-action-recover-more-1-billion-cryptocurrency-assets-stolen-north-korean">United States Files Action to Recover More Than $1 Billion in Cryptocurrency Assets Stolen by North Korean Cyber Actors in Binance Hack</a>, US Department of Justice, November 23, 2026</li>
+      <li><a href="https://www.elliptic.co/insights/binance-largest-hack-in-history/">The largest theft in history: North Korea likely behind the $6.4 billion Binance hack</a>, Elliptic, October 30, 2026, last updated November 1, 2026</li>
+      <li><a href="https://governance.aave.com/t/binance-hot-wallet-exploit-aaves-response/25954">Binance Hot Wallet Exploit: Aave's Response</a>, LlamaRisk on the Aave governance forum, October 30, 2026</li>
+    </ul>
+    <h3>Supporting reports</h3>
+    <ul class="notes">
+      <li><a href="https://www.bleepingcomputer.com/news/security/binance-links-63-billion-crypto-theft-to-compromised-devops-laptop/">Binance links $6.3 billion crypto theft to compromised DevOps laptop</a>, BleepingComputer, October 30, 2026</li>
+      <li><a href="https://blog.globalledger.io/research-investigations/six-days-after-the-binance-hack">Six days after the Binance hack</a>, Global Ledger, November 5, 2026</li>
+      <li><a href="https://www.crypto-news-flash.com/aave-price-bounces-aave-shrugs-off-binance-hack-freeze/">AAVE price bounces as Aave shrugs off Binance hack freeze</a>, Crypto News Flash, October 31, 2026</li>
+    </ul>
+    <h3>How the technology works</h3>
+    <ul class="notes">
+      <li><a href="https://eips.ethereum.org/EIPS/eip-7702">EIP-7702: Set Code for EOAs</a>, the Ethereum specification for the approval and pointer in cards 3 to 5</li>
+      <li><a href="https://developers.uniswap.org/docs/liquidity/uniswapx/overview">UniswapX overview</a>, Uniswap documentation</li>
+      <li><a href="https://aave.com/help/borrowing/liquidations">Health factor and liquidations</a>, Aave help pages</li>
+    </ul>
+    <h3>Public ledger records checked for this piece</h3>
+    <ul class="notes">
+      <li><a href="https://etherscan.io/tx/0xad99264d5532ae0dd04b2004eebda05f25657e70dacb764f7ac8d4ccd051298b">The transaction carrying the 50 approvals for Binance 14</a>, October 29, 2026, 20:20:59 UTC</li>
+      <li><a href="https://etherscan.io/tx/0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3">The first sweep of Binance 14</a>, October 29, 2026, 20:24:23 UTC</li>
+      <li><a href="https://etherscan.io/tx/0x51f263fa50966df6bbd7f8c6e6e99e3791c94444f7c4343b2fef1ee2d62fd39f">Binance 16's transfer of about 28,006 ETH</a>, October 29, 2026, 20:24:47 UTC</li>
+      <li><a href="https://etherscan.io/tx/0xafbf94c92a8d749988411669fa14d4f8866d9b4420b4ebd299f28e958dac7209">Binance 14's approval that cleared the pointer</a>, October 30, 2026, 00:10:35 UTC</li>
+      <li><a href="https://etherscan.io/address/0x8d53903625b8e839b9df4bd28b0efb1cd6b8639a">The wallet that borrowed from Aave</a></li>
+      <li><a href="https://etherscan.io/tx/0xf5ff0c7106886a61fddb7a03ab7da7b3ae50cd4ba62e1f418b7a07f98434a3eb">The liquidation of half the Aave loan</a>, November 4, 2026, 14:49:23 UTC</li>
+      <li>Aave's app: <a href="https://app.aave.com/reserve-overview/?underlyingAsset=0xdac17f958d2ee523a2206206994597c13d831ec7&amp;marketName=proto_mainnet_v3">USDT page</a> and <a href="https://app.aave.com/reserve-overview/?underlyingAsset=0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2&amp;marketName=proto_mainnet_v3">ETH page</a></li>
+    </ul>
+  </section>
+
+  <footer>Originally posted as a five-card thread on X, November 3, 2026. Expanded and re-checked against the sources above on December 2, 2026. Nothing here is investment advice. <a href="../">More work</a></footer>
+</main>
+</body>
+</html>
